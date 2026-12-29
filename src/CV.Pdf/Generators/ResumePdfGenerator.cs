@@ -33,7 +33,6 @@ public sealed class ResumePdfGenerator
                 {
                     column.Spacing(12);
 
-                    // Personal information
                     column.Item().Column(header =>
                     {
                         header.Item()
@@ -60,13 +59,15 @@ public sealed class ResumePdfGenerator
                         if (!string.IsNullOrWhiteSpace(
                             resume.PersonalInfo.LinkedIn))
                         {
-                            header.Item().Text(resume.PersonalInfo.LinkedIn);
+                            header.Item().Hyperlink(resume.PersonalInfo.LinkedIn)
+                            .Text(resume.PersonalInfo.LinkedIn);
                         }
 
                         if (!string.IsNullOrWhiteSpace(
                             resume.PersonalInfo.GitHub))
                         {
-                            header.Item().Text(resume.PersonalInfo.GitHub);
+                            header.Item().Hyperlink(resume.PersonalInfo.GitHub)
+                            .Text(resume.PersonalInfo.GitHub);
                         }
                     });
 
@@ -84,11 +85,16 @@ public sealed class ResumePdfGenerator
 
                         foreach (var experience in resume.Experiences)
                         {
-                            column.Item().Column(item =>
+                            column.Item().PaddingBottom(8).Column(item =>
                             {
                                 item.Item()
-                                    .Text($"{experience.Position} | {experience.Company}")
-                                    .Bold();
+                                    .Text(experience.Position)
+                                    .Bold()
+                                    .FontSize(11);
+
+                                item.Item()
+                                    .Text(experience.Company)
+                                    .FontColor(Colors.Grey.Darken2);
 
                                 var endDate = experience.IsCurrent
                                     ? "Present"
@@ -97,13 +103,17 @@ public sealed class ResumePdfGenerator
                                         CultureInfo.InvariantCulture) ?? "Present";
 
                                 item.Item()
-                                    .Text($"{experience.StartDate.ToString("MMM yyyy", CultureInfo.InvariantCulture)} - {endDate}")
+                                    .PaddingTop(2)
+                                    .Text(
+                                        $"{experience.StartDate.ToString("MMM yyyy", CultureInfo.InvariantCulture)} - {endDate}")
+                                    .FontSize(9)
                                     .FontColor(Colors.Grey.Darken1);
 
                                 foreach (var responsibility in experience.Responsibilities)
                                 {
                                     item.Item()
-                                        .PaddingLeft(10)
+                                        .PaddingTop(3)
+                                        .PaddingLeft(8)
                                         .Text($"• {responsibility}");
                                 }
                             });
@@ -116,13 +126,27 @@ public sealed class ResumePdfGenerator
 
                         foreach (var education in resume.Education)
                         {
-                            column.Item().Column(item =>
+                            column.Item().PaddingBottom(8).Column(item =>
                             {
                                 item.Item()
                                     .Text(education.Degree)
-                                    .Bold();
+                                    .Bold()
+                                    .FontSize(11);
 
-                                item.Item().Text(education.Institution);
+                                item.Item()
+                                    .Text(education.Institution)
+                                    .FontColor(Colors.Grey.Darken2);
+
+                                var endDate = education.EndDate?.ToString(
+                                    "MMM yyyy",
+                                    CultureInfo.InvariantCulture) ?? "Present";
+
+                                item.Item()
+                                    .PaddingTop(2)
+                                    .Text(
+                                        $"{education.StartDate.ToString("MMM yyyy", CultureInfo.InvariantCulture)} - {endDate}")
+                                    .FontSize(9)
+                                    .FontColor(Colors.Grey.Darken1);
                             });
                         }
                     }
@@ -131,12 +155,20 @@ public sealed class ResumePdfGenerator
                     {
                         AddSection(column, "TECHNICAL SKILLS");
 
-                        column.Item().Text(text =>
+                        var skillGroups = resume.Skills.GroupBy(skill => string.IsNullOrWhiteSpace(skill.Category)
+                        ? "Other" : skill.Category).OrderBy(group => group.Key);
+                        
+                        foreach (var group in skillGroups)
                         {
-                            text.Span(string.Join(
-                                " • ",
-                                resume.Skills.Select(skill => skill.Name)));
-                        });
+                            column.Item().Text(text =>
+                            {
+                                text.Span($"{group.Key}:").Bold();
+                                text.Span(" ");
+
+                                text.Span(string.Join(" • ",
+                                    group.Select(skill => skill.Name)));
+                            });
+                        }
                     }
 
                     if (resume.Certifications.Count > 0)
@@ -145,14 +177,31 @@ public sealed class ResumePdfGenerator
 
                         foreach (var certification in resume.Certifications)
                         {
-                            column.Item()
-                                .Text(certification.Name)
-                                .Bold();
-
-                            if (!string.IsNullOrWhiteSpace(certification.Issuer))
+                            column.Item().PaddingBottom(8).Column(item =>
                             {
-                                column.Item().Text(certification.Issuer);
-                            }
+                                item.Item()
+                                    .Text(certification.Name)
+                                    .Bold()
+                                    .FontSize(10);
+
+                                if (!string.IsNullOrWhiteSpace(certification.Issuer))
+                                {
+                                    item.Item()
+                                        .Text(certification.Issuer)
+                                        .FontColor(Colors.Grey.Darken2);
+                                }
+
+                                if (certification.IssueDate.HasValue)
+                                {
+                                    item.Item()
+                                        .PaddingTop(2)
+                                        .Text(certification.IssueDate.Value.ToString(
+                                            "MMM yyyy",
+                                            CultureInfo.InvariantCulture))
+                                        .FontSize(9)
+                                        .FontColor(Colors.Grey.Darken1);
+                                }
+                            });
                         }
                     }
                 });
@@ -165,13 +214,13 @@ public sealed class ResumePdfGenerator
         string title)
     {
         column.Item()
-            .PaddingTop(8)
+            .PaddingTop(12)
             .BorderBottom(1)
-            .BorderColor(Colors.Blue.Darken2)
-            .PaddingBottom(4)
+            .BorderColor(Colors.Grey.Lighten2)
+            .PaddingBottom(5)
             .Text(title)
-            .FontSize(12)
+            .FontSize(11)
             .Bold()
-            .FontColor(Colors.Blue.Darken2);
+            .FontColor(Colors.Blue.Darken3);
     }
 }
