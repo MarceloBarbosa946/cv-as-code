@@ -6,6 +6,10 @@ namespace CV.Tests.Validation;
 public sealed class ResumeValidatorTests
 {
     private readonly ResumeValidator _validator = new();
+    private sealed class FixedTimeProvider(DateTimeOffset fixedDate) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => fixedDate;
+    }
 
     [Fact]
     public void Validate_ShouldReturnNoErrors_WhenResumeIsValid()
@@ -221,5 +225,281 @@ public sealed class ResumeValidatorTests
 
         Assert.DoesNotContain("Email format is invalid.", errors);
     }
+
+    [Fact]
+    public void Validate_ShouldReturnError_WhenExperienceStartsInTheFuture()
+    {
+        var fixedDate = new FixedTimeProvider(
+            new DateTimeOffset(2026, 12, 28, 12, 0, 0, TimeSpan.Zero));
+
+        var validator = new ResumeValidator(fixedDate);
+
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Experiences =
+            [
+                new WorkExperience
+            {
+                Company = "Company A",
+                Position = "Software Engineer",
+                StartDate = new DateOnly(2027, 1, 1)
+            }
+            ]
+        };
+
+        var errors = validator.Validate(resume);
+
+        Assert.Contains(
+            "Start date for Company A cannot be in the future.",
+            errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldAcceptExperienceStartingToday()
+    {
+        var fixedDate = new FixedTimeProvider(
+            new DateTimeOffset(2026, 12, 28, 12, 0, 0, TimeSpan.Zero));
+
+        var validator = new ResumeValidator(fixedDate);
+
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Experiences =
+            [
+                new WorkExperience
+            {
+                Company = "Company A",
+                Position = "Software Engineer",
+                StartDate = new DateOnly(2026, 12, 28)
+            }
+            ]
+        };
+
+        var errors = validator.Validate(resume);
+
+        Assert.DoesNotContain(
+            "Start date for Company A cannot be in the future.",
+            errors);
+    }
+
+
+    [Fact]
+    public void Validate_ShouldReturnNoErrors_WhenEducationIsValid()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Education =
+            [
+                new Education
+            {
+                Institution = "Universidade Estácio de Sá",
+                Degree = "Governança em TI",
+                StartDate = new DateOnly(2021, 1, 1),
+                EndDate = new DateOnly(2024, 12, 1)
+            }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnErrors_WhenEducationHasMissingFields()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Education =
+            [
+                new Education
+            {
+                Institution = "",
+                Degree = "",
+                StartDate = new DateOnly(2021, 1, 1)
+            }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Contains("Institution name is required.", errors);
+        Assert.Contains("Degree is required.", errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnError_WhenEducationHasInvalidDateRange()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Education =
+            [
+                new Education
+            {
+                Institution = "University A",
+                Degree = "Computer Science",
+                StartDate = new DateOnly(2024, 1, 1),
+                EndDate = new DateOnly(2023, 1, 1)
+            }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Contains(
+            "Invalid education date range for University A.",
+            errors);
+    }
+    [Fact]
+    public void Validate_ShouldReturnNoErrors_WhenSkillsAreValid()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Skills =
+            [
+                new Skill { Name = "C#" },
+            new Skill { Name = ".NET" }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnError_WhenSkillNameIsMissing()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Skills =
+            [
+                new Skill { Name = "" }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Contains("Skill name is required.", errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnNoErrors_WhenCertificationIsValid()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Certifications =
+            [
+                new Certification
+            {
+                Name = "AWS Certified Cloud Practitioner",
+                Issuer = "Amazon Web Services",
+                IssueDate = new DateOnly(2025, 1, 1)
+            }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Empty(errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnError_WhenCertificationNameIsMissing()
+    {
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Certifications =
+            [
+                new Certification
+            {
+                Name = "",
+                IssueDate = new DateOnly(2025, 1, 1)
+            }
+            ]
+        };
+
+        var errors = _validator.Validate(resume);
+
+        Assert.Contains("Certification name is required.", errors);
+    }
+
+    [Fact]
+    public void Validate_ShouldReturnError_WhenCertificationIssueDateIsInTheFuture()
+    {
+        var fixedDate = new FixedTimeProvider(
+            new DateTimeOffset(2026, 12, 28, 12, 0, 0, TimeSpan.Zero));
+
+        var validator = new ResumeValidator(fixedDate);
+
+        var resume = new Resume
+        {
+            PersonalInfo = new PersonalInfo
+            {
+                FullName = "Marcelo Barbosa",
+                Email = "marcelo@email.com"
+            },
+            Certifications =
+            [
+                new Certification
+            {
+                Name = "Future Certification",
+                IssueDate = new DateOnly(2027, 1, 1)
+            }
+            ]
+        };
+
+        var errors = validator.Validate(resume);
+
+        Assert.Contains(
+            "Issue date for Future Certification cannot be in the future.",
+            errors);
+    }
+
 
 }
