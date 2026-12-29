@@ -500,6 +500,4 @@ public sealed class ResumeValidatorTests
             "Issue date for Future Certification cannot be in the future.",
             errors);
     }
-
-
 }

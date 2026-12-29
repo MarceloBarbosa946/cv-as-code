@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
@@ -12,6 +12,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CV.Tests", "tests\CV.Tests\CV.Tests.csproj", "{C0F439DA-D281-4EE7-8261-FFA0A47BB723}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CV.Pdf", "src\CV.Pdf\CV.Pdf.csproj", "{9C5145BE-B978-4248-B7A5-E16416E57A3E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -59,6 +61,18 @@ Global
 		{C0F439DA-D281-4EE7-8261-FFA0A47BB723}.Release|x64.Build.0 = Release|Any CPU
 		{C0F439DA-D281-4EE7-8261-FFA0A47BB723}.Release|x86.ActiveCfg = Release|Any CPU
 		{C0F439DA-D281-4EE7-8261-FFA0A47BB723}.Release|x86.Build.0 = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|x64.Build.0 = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Debug|x86.Build.0 = Debug|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|x64.ActiveCfg = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|x64.Build.0 = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|x86.ActiveCfg = Release|Any CPU
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,5 +81,9 @@ Global
 		{9D1189F0-E837-46DA-B731-C1CA2F60BA27} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{BB45ABFF-51AE-4EAB-835D-0BE03CE7D0D3} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{C0F439DA-D281-4EE7-8261-FFA0A47BB723} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{9C5145BE-B978-4248-B7A5-E16416E57A3E} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {931941C7-B01E-4EDB-A59C-4EC18392D240}
 	EndGlobalSection
 EndGlobal

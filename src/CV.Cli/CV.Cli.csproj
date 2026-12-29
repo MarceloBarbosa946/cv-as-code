@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CV.Core\CV.Core.csproj" />
+    <ProjectReference Include="..\CV.Pdf\CV.Pdf.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

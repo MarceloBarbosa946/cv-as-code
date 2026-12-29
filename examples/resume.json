@@ -1,0 +1,54 @@
+{
+  "personalInfo": {
+    "fullName": "Marcelo Barbosa",
+    "email": "marcelo@email.com",
+    "phone": "+55 21 99999-9999",
+    "location": "Rio de Janeiro, Brazil",
+    "linkedIn": "https://linkedin.com/in/marcelo-barbosa2307",
+    "gitHub": "https://github.com/MarceloBarbosa946",
+    "summary": "Software Engineer focused on backend development with C# and .NET."
+  },
+  "experiences": [
+    {
+      "company": "WEX Brasil Tech",
+      "position": "Software Engineer",
+      "startDate": "2023-07-01",
+      "endDate": "2026-01-31",
+      "isCurrent": false,
+      "responsibilities": [
+        "Developed and maintained backend services using C# and .NET.",
+        "Worked with distributed systems and event-driven architectures."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidade Estácio de Sá",
+      "degree": "IT Governance",
+      "startDate": "2021-01-01",
+      "endDate": "2024-12-01"
+    }
+  ],
+  "skills": [
+    {
+      "name": "C#",
+      "category": "Programming Languages"
+    },
+    {
+      "name": ".NET",
+      "category": "Frameworks"
+    },
+    {
+      "name": "Apache Kafka",
+      "category": "Messaging"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "issueDate": "2024-01-01",
+      "credentialUrl": null
+    }
+  ]
+}
